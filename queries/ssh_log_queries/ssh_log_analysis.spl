@@ -1,0 +1,35 @@
+############################################
+# 1. Show SSH login attempts
+############################################
+index=ssh_logs
+| table src_ip, user, asrc_ip, auser, auth_status
+
+
+############################################
+# 2. Count login attempts by status
+############################################
+index=ssh_logs
+| stats count AS total_attempts by auth_status
+
+
+############################################
+# 3. Show failed login attempts
+############################################
+index=ssh_logs auth_status=failed
+| table src_ip, user, asrc_ip, auser, auth_status
+
+
+############################################
+# 4. Count failed logins by user
+############################################
+index=ssh_logs auth_status=failed
+| stats count AS failed_count by user
+| sort -failed_count
+
+
+############################################
+# 5. Count failed logins by IP
+############################################
+index=ssh_logs auth_status=failed
+| stats count AS failed_attempts by src_ip
+| sort -failed_attempts

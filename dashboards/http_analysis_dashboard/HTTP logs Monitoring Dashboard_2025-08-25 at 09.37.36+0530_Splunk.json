@@ -1,0 +1,305 @@
+{
+  "dataSources": {
+    "ds_0sbge0hH": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_web_logs \n| timechart count by method",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "HTTP Requests Over Time search"
+    },
+    "ds_3e9wxAdH": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_web_logs response_time=* \n| eval response_time_ms=tonumber(replace(response_time,\"ms\",\"\")) \n| stats avg(response_time_ms) by uri \n| sort - avg(response_time_ms) desc \n| head 10",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top 10 Slowest HTTP Endpoints search"
+    },
+    "ds_Ea1uUlvt": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_web_logs (uri=\"/admin\" OR uri=\"/login\") \n| stats count by client_ip, status",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top Attack Vectors _Admin Page Access Attempts_ search"
+    },
+    "ds_34LRRPM8": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_web_logs \n| stats count by client_ip \n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top Clients by Request Volume search"
+    },
+    "ds_vENT6amd": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_web_logs status>=400 \n| stats count by status \n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "HTTP Error Codes search"
+    },
+    "ds_XhmJluP7": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_web_logs method=GET \n| stats count by uri \n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top Requested Web Pages search"
+    },
+    "ds_FhUwHps3": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_logs response_size > 5000000",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Large File Transfers __5MB_ 1 search"
+    },
+    "ds_zNMUFbh6": {
+      "type": "ds.chain",
+      "options": {
+        "query": "| fieldsummary maxvals=10",
+        "extend": "ds_FhUwHps3"
+      },
+      "name": "Large File Transfers __5MB_ 2 search"
+    },
+    "ds_0g4hmuFG": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_logs status_code>=500 | stats count by status_code",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Count of 5xx Errors search"
+    },
+    "ds_PEMrUCz0": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=http_logs | stats dc(src_ip) as unique_systems",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Unique Systems Making Web Requests - Table search"
+    }
+  },
+  "visualizations": {
+    "viz_2BetBtjB": {
+      "type": "splunk.line",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_0sbge0hH"
+      },
+      "title": "HTTP Requests Over Time",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_aTxTE9jq": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_3e9wxAdH"
+      },
+      "title": "Top 10 Slowest HTTP Endpoints",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_tcpVHLKV": {
+      "type": "splunk.table",
+      "options": {
+        "count": 20,
+        "dataOverlayMode": "none",
+        "drilldown": "none",
+        "showRowNumbers": false,
+        "showInternalFields": false
+      },
+      "dataSources": {
+        "primary": "ds_Ea1uUlvt"
+      },
+      "title": "Top Attack Vectors (Admin Page Access Attempts)"
+    },
+    "viz_ySKMRIfd": {
+      "type": "splunk.pie",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_34LRRPM8"
+      },
+      "title": "Top Clients by Request Volume",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_Gux3mv9W": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_vENT6amd"
+      },
+      "title": "HTTP Error Codes",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_mgKOQxTL": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_XhmJluP7"
+      },
+      "title": "Top Requested Web Pages",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    }
+  },
+  "applicationProperties": {
+    "hideEdit": false,
+    "hideExport": false
+  },
+  "inputs": {
+    "input_global_trp": {
+      "type": "input.timerange",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      },
+      "title": "Global Time Range"
+    }
+  },
+  "layout": {
+    "options": {},
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "New tab"
+        }
+      ]
+    },
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "grid",
+        "structure": [
+          {
+            "item": "viz_mgKOQxTL",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 244
+            }
+          },
+          {
+            "item": "viz_ySKMRIfd",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 244,
+              "w": 1440,
+              "h": 300
+            }
+          },
+          {
+            "item": "viz_Gux3mv9W",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 544,
+              "w": 1440,
+              "h": 150
+            }
+          },
+          {
+            "item": "viz_tcpVHLKV",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 694,
+              "w": 1440,
+              "h": 242
+            }
+          },
+          {
+            "item": "viz_aTxTE9jq",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 936,
+              "w": 1440,
+              "h": 300
+            }
+          },
+          {
+            "item": "viz_2BetBtjB",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1236,
+              "w": 1440,
+              "h": 300
+            }
+          }
+        ],
+        "options": {
+          "width": 1440,
+          "height": 960
+        }
+      }
+    }
+  },
+  "title": "HTTP logs Monitoring Dashboard",
+  "description": "",
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  }
+}

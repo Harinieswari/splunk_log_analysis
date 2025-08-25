@@ -1,0 +1,46 @@
+############################################
+# 1. Top Requested Web Pages
+############################################
+index=http_web_logs method=GET
+| stats count AS request_count by uri
+| sort -request_count
+
+
+############################################
+# 2. HTTP Error Codes
+############################################
+index=http_web_logs status>=400
+| stats count AS error_count by status
+| sort -error_count
+
+
+############################################
+# 3. Top Clients by Request Volume
+############################################
+index=http_web_logs
+| stats count AS request_count by client_ip
+| sort -request_count
+
+
+############################################
+# 4. Top Attack Vectors (Admin Page Access Attempts)
+############################################
+index=http_web_logs (uri="/admin" OR uri="/login")
+| stats count AS attempt_count by client_ip, status
+
+
+############################################
+# 5. Slowest Endpoints
+############################################
+index=http_web_logs response_time=*
+| eval response_time_ms=tonumber(replace(response_time,"ms",""))
+| stats avg(response_time_ms) AS avg_response_time_ms by uri
+| sort -avg_response_time_ms
+| head 10
+
+
+############################################
+# 6. Requests Over Time
+############################################
+index=http_web_logs
+| timechart span=1d count by method

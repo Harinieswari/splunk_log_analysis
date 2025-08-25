@@ -1,0 +1,51 @@
+############################################
+# 1. Login Attempts Summary
+############################################
+index=linux_logs sourcetype=login_attempts
+| stats count AS attempt_count by status
+
+
+############################################
+# 2. Top Users with Failed Logins
+############################################
+index=linux_logs sourcetype=login_attempts status=FAILED
+| stats count AS failed_attempts by username
+| sort -failed_attempts
+| head 10
+
+
+############################################
+# 3. Failed Logins per Host
+############################################
+index=linux_logs sourcetype=login_attempts status=FAILED
+| stats count AS failed_attempts by host
+| sort -failed_attempts
+
+
+############################################
+# 4. Sudo Command Activity
+############################################
+index=linux_logs sourcetype=sudo_activity
+| stats count AS command_count by username, command
+| sort -command_count
+
+
+############################################
+# 5. System Events Severity Distribution
+############################################
+index=linux_logs sourcetype=system_events
+| stats count AS event_count by severity
+
+
+############################################
+# 6. Allowed vs Denied Actions
+############################################
+index=linux_logs sourcetype=firewall_activity
+| stats count AS action_count by action
+
+
+############################################
+# 7. Login Timeline
+############################################
+index=linux_logs sourcetype=login_attempts
+| timechart span=1d count AS login_count

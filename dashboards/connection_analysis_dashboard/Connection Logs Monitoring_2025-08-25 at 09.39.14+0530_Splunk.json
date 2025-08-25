@@ -1,0 +1,230 @@
+{
+  "dataSources": {
+    "ds_uxWBbfaz": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=connection_logs \n| timechart span=1h count by action",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Connection Trend _ALLOW vs DENY_ search"
+    },
+    "ds_u2mwEf0W": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=connection_logs \n| top dest_ip limit=10",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top 10 Destination IPs search"
+    },
+    "ds_Qf1OyMuY": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=connection_logs \n| stats count by action",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Action Breakdown search"
+    },
+    "ds_9ZFCG3RH": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=connection_logs \n| stats count by protocol\n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Protocol Usage search"
+    },
+    "ds_TAGS5gj1": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=connection_logs | top src_ip limit=10",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Table search"
+    }
+  },
+  "visualizations": {
+    "viz_KePEPUfm": {
+      "type": "splunk.line",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_uxWBbfaz"
+      },
+      "title": "Connection Trend (ALLOW vs DENY)",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_XGhl6yDI": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_u2mwEf0W"
+      },
+      "title": "Top 10 Destination IPs",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_UWIChdCE": {
+      "type": "splunk.column",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_Qf1OyMuY"
+      },
+      "title": "Action Breakdown",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_e551R1Fc": {
+      "type": "splunk.pie",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_9ZFCG3RH"
+      },
+      "title": "Protocol Usage",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_JK87oTSK": {
+      "type": "splunk.bar",
+      "dataSources": {
+        "primary": "ds_TAGS5gj1"
+      },
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false,
+      "title": "Top 10 Source IPs",
+      "options": {},
+      "context": {}
+    }
+  },
+  "applicationProperties": {
+    "hideEdit": false,
+    "hideExport": false
+  },
+  "inputs": {
+    "input_global_trp": {
+      "type": "input.timerange",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      },
+      "title": "Global Time Range"
+    }
+  },
+  "layout": {
+    "options": {},
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "New tab"
+        }
+      ]
+    },
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "structure": [
+          {
+            "item": "viz_JK87oTSK",
+            "type": "block",
+            "position": {
+              "x": 30,
+              "y": 50,
+              "w": 1320,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_e551R1Fc",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 380,
+              "w": 610,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_UWIChdCE",
+            "type": "block",
+            "position": {
+              "x": 740,
+              "y": 380,
+              "w": 600,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_XGhl6yDI",
+            "type": "block",
+            "position": {
+              "x": 30,
+              "y": 720,
+              "w": 600,
+              "h": 330
+            }
+          },
+          {
+            "item": "viz_KePEPUfm",
+            "type": "block",
+            "position": {
+              "x": 770,
+              "y": 720,
+              "w": 590,
+              "h": 330
+            }
+          }
+        ],
+        "options": {
+          "width": 1440,
+          "height": 1480,
+          "display": "auto"
+        }
+      }
+    }
+  },
+  "title": "Connection Logs Monitoring",
+  "description": "",
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  }
+}

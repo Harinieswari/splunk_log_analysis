@@ -1,0 +1,11 @@
+timestamp,host,user,process,event,severity,action
+2025-08-01 08:15:22,server1,root,sshd,login_success,INFO,ALLOW
+2025-08-01 08:16:10,server1,harini,sshd,login_failed,WARNING,DENY
+2025-08-01 08:17:05,server1,harini,sudo,sudo_command,INFO,ALLOW
+2025-08-01 08:20:00,server1,root,cron,cron_job_started,INFO,ALLOW
+2025-08-01 09:00:00,server2,admin,sshd,login_failed,CRITICAL,DENY
+2025-08-01 09:05:22,server2,root,sshd,login_success,INFO,ALLOW
+2025-08-01 09:10:45,server1,harini,sudo,sudo_failed,ERROR,DENY
+2025-08-01 09:30:12,server1,root,systemd,service_restart,INFO,ALLOW
+2025-08-01 09:45:00,server2,admin,sshd,login_success,INFO,ALLOW
+2025-08-01 10:00:00,server1,harini,sshd,login_success,INFO,ALLOW

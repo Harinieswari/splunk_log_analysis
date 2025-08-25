@@ -1,0 +1,7 @@
+event,count
+"cron_job_started",1
+"login_failed",2
+"login_success",4
+"service_restart",1
+"sudo_command",1
+"sudo_failed",1

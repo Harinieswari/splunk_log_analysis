@@ -1,0 +1,36 @@
+# OS/system files
+.DS_Store
+Thumbs.db
+
+# Python cache (if you later add scripts)
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Virtual environments (if used in future)
+venv/
+.env/
+.venv/
+
+# Editor/IDE settings
+.vscode/
+.idea/
+
+# Backup or temp files
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Splunk related local configs (don’t share private configs)
+local/
+etc/
+
+
+# Splunk temp or config files (if any)
+*.splunk
+splunk-etc/
+splunk-var/

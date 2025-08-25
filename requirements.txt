@@ -1,0 +1,2 @@
+# Requirements for Splunk SIEM Project
+splunk-sdk==2.0.2

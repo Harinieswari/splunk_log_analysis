@@ -1,0 +1,38 @@
+############################################
+# 1. Top Destination IPs
+############################################
+index=connection_logs
+| stats count AS connection_count by destination_ip
+| sort -connection_count
+| head 10
+
+
+############################################
+# 2. Protocol Distribution
+############################################
+index=connection_logs
+| stats count AS protocol_count by protocol
+| sort -protocol_count
+
+
+############################################
+# 3. Action Summary (ALLOW vs DENY)
+############################################
+index=connection_logs
+| stats count AS action_count by action
+
+
+############################################
+# 4. Top Source IPs
+############################################
+index=connection_logs
+| stats count AS connection_count by source_ip
+| sort -connection_count
+| head 10
+
+
+############################################
+# 5. Connections Over Time
+############################################
+index=connection_logs
+| timechart span=1d count AS total_connections

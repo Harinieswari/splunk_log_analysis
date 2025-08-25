@@ -1,0 +1,248 @@
+{
+  "dataSources": {
+    "ds_Y59hT4Ia": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_ssh_logs action=login \n| timechart count by status",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "SSH Login Attempts Over Time search"
+    },
+    "ds_IRIWyu7C": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_ssh_logs action=login status=failure \n| stats count by src_ip \n| where count > 3",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Suspicious IPs with Multiple Failures search"
+    },
+    "ds_NFYZ9aWV": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_ssh_logs \n| stats count by user \n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Most Active SSH Users search"
+    },
+    "ds_wSwCCJeU": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_ssh_logs action=login status=success | stats count by src_ip, user | sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Successful SSH Logins by User _ Source search"
+    },
+    "ds_SEeZw0eP": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_ssh_logs action=login status=failure \n| stats count by src_ip, user \n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top Failed SSH Login Attempts search"
+    },
+    "ds_2hIMdXFx": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=ssh_logs auth_status=FAILED | stats count by src_ip, user",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Failed SSH Logins search"
+    },
+    "ds_1YAoEm3c": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=ssh_logs | stats count by src_ip, user, auth_status",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Investigating SSH Analysis search"
+    }
+  },
+  "visualizations": {
+    "viz_eHMTRagl": {
+      "type": "splunk.line",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_Y59hT4Ia"
+      },
+      "title": "SSH Login Attempts Over Time",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_YOjHCX4v": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_IRIWyu7C"
+      },
+      "title": "Suspicious IPs with Multiple Failures",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_z17RjQ9Y": {
+      "type": "splunk.pie",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_NFYZ9aWV"
+      },
+      "title": "Most Active SSH Users",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_iP2mKSfc": {
+      "type": "splunk.column",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_wSwCCJeU"
+      },
+      "title": "Successful SSH Logins by User & Source",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_3EgjusEJ": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_SEeZw0eP"
+      },
+      "title": "Top Failed SSH Login Attempts",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    }
+  },
+  "applicationProperties": {},
+  "inputs": {
+    "input_global_trp": {
+      "type": "input.timerange",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      },
+      "title": "Global Time Range"
+    }
+  },
+  "layout": {
+    "options": {},
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "New tab"
+        }
+      ]
+    },
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "structure": [
+          {
+            "item": "viz_3EgjusEJ",
+            "type": "block",
+            "position": {
+              "x": 100,
+              "y": 50,
+              "w": 600,
+              "h": 270
+            }
+          },
+          {
+            "item": "viz_iP2mKSfc",
+            "type": "block",
+            "position": {
+              "x": 100,
+              "y": 380,
+              "w": 600,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_z17RjQ9Y",
+            "type": "block",
+            "position": {
+              "x": 770,
+              "y": 60,
+              "w": 630,
+              "h": 260
+            }
+          },
+          {
+            "item": "viz_YOjHCX4v",
+            "type": "block",
+            "position": {
+              "x": 200,
+              "y": 720,
+              "w": 1100,
+              "h": 200
+            }
+          },
+          {
+            "item": "viz_eHMTRagl",
+            "type": "block",
+            "position": {
+              "x": 770,
+              "y": 380,
+              "w": 620,
+              "h": 270
+            }
+          }
+        ],
+        "options": {
+          "width": 1440,
+          "height": 960
+        }
+      }
+    }
+  },
+  "title": "SSH Analysis Dashboard",
+  "description": "",
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  }
+}

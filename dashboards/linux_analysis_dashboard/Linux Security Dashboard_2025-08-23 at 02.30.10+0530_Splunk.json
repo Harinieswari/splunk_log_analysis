@@ -1,0 +1,296 @@
+{
+  "dataSources": {
+    "ds_XmcHKT80": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs \n| stats count by action",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Allowed vs Denied Actions search"
+    },
+    "ds_gzt32Zp3": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs event IN (\"login_success\",\"login_failed\")\n| timechart span=15m count by event",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Login Timeline _Success vs Failed_ search"
+    },
+    "ds_hfQBBqCI": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs \n| stats count by severity",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "System Events Severity Distribution search"
+    },
+    "ds_KCcgUUNS": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs process=sudo\n| stats count by user, event",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Sudo Command Activity search"
+    },
+    "ds_wTcfrl8f": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs event=\"login_failed\"\n| stats count by host",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Failed Logins per Host search"
+    },
+    "ds_9eRvgaE0": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs event=\"login_failed\"\n| stats count by user \n| sort - count",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Top Users with Failed Logins search"
+    },
+    "ds_okaCq8C4": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=linux_logs sourcetype=csv \n| stats count by event",
+        "queryParameters": {
+          "earliest": "0",
+          "sampleRatio": 1
+        }
+      },
+      "name": "Login Attempts Summary - Table search"
+    }
+  },
+  "visualizations": {
+    "viz_fVrlangW": {
+      "type": "splunk.pie",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_XmcHKT80"
+      },
+      "title": "Allowed vs Denied Actions",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_ufXxsBEX": {
+      "type": "splunk.line",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_gzt32Zp3"
+      },
+      "title": "Login Timeline (Success vs Failed)",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_psOtGHdj": {
+      "type": "splunk.pie",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_hfQBBqCI"
+      },
+      "title": "System Events Severity Distribution",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_dLuUopbL": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_KCcgUUNS"
+      },
+      "title": "Sudo Command Activity",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_K84emAQ9": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_wTcfrl8f"
+      },
+      "title": "Failed Logins per Host",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_amvKuuOk": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_9eRvgaE0"
+      },
+      "title": "Top Users with Failed Logins",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    },
+    "viz_GTkDlnHD": {
+      "type": "splunk.pie",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_okaCq8C4"
+      },
+      "title": "Login Attempts Summary",
+      "context": {},
+      "containerOptions": {},
+      "showProgressBar": true,
+      "showLastUpdated": false
+    }
+  },
+  "applicationProperties": {
+    "hideEdit": false,
+    "hideExport": false
+  },
+  "inputs": {
+    "input_global_trp": {
+      "type": "input.timerange",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      },
+      "title": "Global Time Range"
+    }
+  },
+  "layout": {
+    "options": {},
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "New tab"
+        }
+      ]
+    },
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "structure": [
+          {
+            "item": "viz_GTkDlnHD",
+            "type": "block",
+            "position": {
+              "x": 40,
+              "y": 50,
+              "w": 660,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_amvKuuOk",
+            "type": "block",
+            "position": {
+              "x": 760,
+              "y": 50,
+              "w": 630,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_K84emAQ9",
+            "type": "block",
+            "position": {
+              "x": 40,
+              "y": 390,
+              "w": 660,
+              "h": 300
+            }
+          },
+          {
+            "item": "viz_dLuUopbL",
+            "type": "block",
+            "position": {
+              "x": 50,
+              "y": 750,
+              "w": 650,
+              "h": 260
+            }
+          },
+          {
+            "item": "viz_psOtGHdj",
+            "type": "block",
+            "position": {
+              "x": 770,
+              "y": 400,
+              "w": 620,
+              "h": 290
+            }
+          },
+          {
+            "item": "viz_ufXxsBEX",
+            "type": "block",
+            "position": {
+              "x": 50,
+              "y": 1070,
+              "w": 1340,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_fVrlangW",
+            "type": "block",
+            "position": {
+              "x": 780,
+              "y": 750,
+              "w": 620,
+              "h": 250
+            }
+          }
+        ],
+        "options": {
+          "width": 1440,
+          "height": 2090,
+          "display": "auto"
+        }
+      }
+    }
+  },
+  "title": "Linux Security Dashboard",
+  "description": "",
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  }
+}
